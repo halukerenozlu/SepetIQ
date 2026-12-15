@@ -163,6 +163,51 @@ sepetiq/
 
 ---
 
+## Environment Setup
+
+Before running the backend or frontend apps, three `.env` files must be
+created manually (they are gitignored and are **not** committed with real
+values). Details and where to obtain each value: [docs/ENV.md](docs/ENV.md).
+
+**Project root — `.env` (.env.example)** :
+
+```env
+# Supabase
+SUPABASE_URL=
+SUPABASE_ANON_KEY=
+SUPABASE_SERVICE_KEY=
+
+# Gemini
+GEMINI_MODEL=
+GEMINI_API_KEY=
+```
+
+**`frontend/extension/.env` (.env.example):**
+
+```env
+VITE_SUPABASE_URL=
+VITE_SUPABASE_ANON_KEY=
+VITE_DEMO_PASSWORD=
+VITE_DASHBOARD_URL=
+```
+
+**`frontend/web/.env.local` (.env.example):**
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
+
+NEXT_PUBLIC_DEMO_PASSWORD=
+```
+
+`SUPABASE_SERVICE_KEY` must stay backend-only — never expose it to the
+extension or web app. `SUPABASE_URL`/`SUPABASE_ANON_KEY` values are the same
+across all three files; `GEMINI_API_KEY` is obtained from
+[Google AI Studio](https://aistudio.google.com/apikey), and Supabase values
+from the Supabase project's Settings → API page.
+
+---
+
 ## Quick Start
 
 Start the backend first in its own terminal. Do not manually activate
